@@ -1,5 +1,8 @@
 # Windarchy
 
+This project is for Windows users who want to try the Omarchy experience without installing it.
+It is a graphical environment, so it does not harm the system in any way.
+
 Windarchy = **Mosaico** (the tiling engine below) + the **Windarchy profile** (Tokyo Night, spiral layout, Hyprland-style
 shortcuts and open-source terminal apps). One-step install: `powershell -ExecutionPolicy Bypass -File .\instalar-todo.ps1`.
 Screenshots and the full command list are in the Spanish [README.md](README.md).
@@ -7,7 +10,7 @@ Screenshots and the full command list are in the Spanish [README.md](README.md).
 ## Mosaico
 
 A minimalist tiling desktop environment for Windows 11, inspired by Hyprland-style Linux setups.
-It is an independent project, not affiliated with Hyprland or Microsoft.
+It is an independent project, not affiliated with Omarchy, Hyprland or Microsoft. Licensed under [MIT](LICENSE).
 The interface is available in Spanish and English: *Settings → General → Language*.
 
 ## Highlights

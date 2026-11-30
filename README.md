@@ -1,5 +1,8 @@
 # Windarchy
 
+Este proyecto es para usuarios de Windows que quieren conocer la experiencia de Omarchy sin tener que instalarlo.
+Es un entorno gráfico, por lo cual no perjudica en nada al sistema.
+
 **Windarchy** convierte Windows 11 en un escritorio en mosaico, minimalista y manejado con el teclado, al estilo de
 los escritorios Hyprland de Linux. El motor es **Mosaico**: un único `Mosaico.exe` escrito en C# que se compila en tu propio
 equipo con el compilador que ya trae Windows. No necesita .NET extra, ni Visual Studio, ni dependencias.
@@ -7,7 +10,8 @@ equipo con el compilador que ya trae Windows. No necesita .NET extra, ni Visual 
 Encima va el **perfil Windarchy**: tema Tokyo Night, diseño espiral, 5 escritorios, barra superior, atajos al estilo
 Hyprland y un juego de apps de terminal de código abierto (Alacritty, yazi, Neovim, btop, mpv).
 
-> Proyecto independiente: no está afiliado a Hyprland ni a Microsoft.
+> Proyecto independiente: no está afiliado a Omarchy, Hyprland ni Microsoft.
+> Licencia [MIT](LICENSE).
 > *English: see [README.en.md](README.en.md).*
 
 ![Mosaico con tres ventanas en diseño espiral](docs/capturas/01-mosaico.png)
@@ -91,7 +95,7 @@ Se abre con la tecla **Super** sola. Busca apps tolerando errores, pone primero 
 Requisitos: Windows 11 (o Windows 10 reciente) e internet para descargar fuentes y apps.
 
 ```powershell
-git clone https://github.com/<tu-usuario>/Windarchy.git
+git clone https://github.com/bross14/Windarchy.git
 cd Windarchy
 powershell -ExecutionPolicy Bypass -File .\instalar-todo.ps1
 ```
