@@ -1,0 +1,24 @@
+# yazi con la paleta Tokyo Night del perfil Windarchy.
+# instalar-apps.ps1 lo copia a %APPDATA%\yazi\config\theme.toml.
+
+[mgr]
+cwd = { fg = "#7dcfff" }
+find_keyword = { fg = "#e0af68", bold = true }
+find_position = { fg = "#bb9af7" }
+marker_copied = { fg = "#9ece6a", bg = "#9ece6a" }
+marker_cut = { fg = "#f7768e", bg = "#f7768e" }
+marker_selected = { fg = "#7aa2f7", bg = "#7aa2f7" }
+count_copied = { fg = "#1a1b26", bg = "#9ece6a" }
+count_cut = { fg = "#1a1b26", bg = "#f7768e" }
+count_selected = { fg = "#1a1b26", bg = "#7aa2f7" }
+border_style = { fg = "#292e42" }
+
+[filetype]
+rules = [
+	{ mime = "image/*", fg = "#7dcfff" },
+	{ mime = "video/*", fg = "#e0af68" },
+	{ mime = "audio/*", fg = "#e0af68" },
+	{ mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*}", fg = "#f7768e" },
+	{ url = "*/", fg = "#7aa2f7" },
+	{ url = "*", fg = "#c0caf5" },
+]

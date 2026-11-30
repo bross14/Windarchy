@@ -1,0 +1,61 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "version": 3,
+  "final_space": true,
+  "console_title_template": "{{ .Folder }}",
+  "palette": {
+    "cyan": "#0DB9D7",
+    "blue": "#7AA2F7",
+    "red": "#F7768E",
+    "green": "#9ECE6A",
+    "yellow": "#E0AF68",
+    "fg": "#A9B1D6",
+    "comment": "#787C99"
+  },
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "type": "path",
+          "style": "plain",
+          "foreground": "cyan",
+          "properties": {
+            "style": "folder",
+            "max_depth": 2,
+            "folder_separator_icon": "/",
+            "home_icon": "~",
+            "enable_hyperlink": false
+          },
+          "template": "{{ .Path }}"
+        },
+        {
+          "type": "git",
+          "style": "plain",
+          "foreground": "cyan",
+          "properties": {
+            "fetch_status": true,
+            "fetch_upstream_icon": true,
+            "branch_icon": "",
+            "branch_ahead_icon": "⇡",
+            "branch_behind_icon": "⇣",
+            "branch_identical_icon": "",
+            "branch_gone_icon": "≠"
+          },
+          "template": " {{ .HEAD }}{{ if .Working.Changed }} ?{{ end }}{{ if .Staging.Changed }} +{{ end }}"
+        },
+        {
+          "type": "status",
+          "style": "plain",
+          "foreground": "cyan",
+          "properties": {
+            "always_enabled": true
+          },
+          "template": "{{ if gt .Code 0 }}<b>✗</b>{{ else }}<b>❯</b>{{ end }} "
+        }
+      ]
+    }
+  ]
+}

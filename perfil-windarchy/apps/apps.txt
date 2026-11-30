@@ -1,0 +1,8 @@
+# Apps del perfil Windarchy para el lanzador de Mosaico.
+# instalar-apps.ps1 copia este archivo a %LOCALAPPDATA%\Mosaico\apps\apps.txt.
+# Formato:  Nombre | ruta del exe (relativa a apps\) | terminal (1 = dentro de la terminal) | argumentos
+Alacritty | alacritty\alacritty.exe | 0
+Yazi (archivos) | yazi\yazi-x86_64-pc-windows-msvc\yazi.exe | 1
+Neovim | neovim\nvim-win64\bin\nvim.exe | 1
+btop (sistema) | btop\btop4win\btop4win.exe | 1
+mpv | mpv\mpv.exe | 0 | --player-operation-mode=pseudo-gui

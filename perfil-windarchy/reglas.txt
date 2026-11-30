@@ -1,0 +1,26 @@
+# Reglas de Mosaico, estilo Windarchy.
+#   proceso            -> la ventana siempre flota (fuera del mosaico)
+#   titulo:texto       -> flota cualquier ventana cuyo titulo contenga ese texto
+#   3: proceso         -> la app se abre siempre en el escritorio 3
+# Las ventanas que no se pueden redimensionar ya flotan solas.
+
+# Utilidades y dialogos que en Windarchy tambien van flotando.
+CalculatorApp
+Calculator
+Taskmgr
+SystemSettings
+SnippingTool
+ScreenSketch
+steam
+vlc
+mspaint
+
+# Ventanas flotantes por titulo.
+titulo:Imagen con imagen
+titulo:Picture in picture
+titulo:Picture-in-Picture
+
+# Ejemplos de escritorio (quita la # para usarlos):
+# 2: brave
+# 3: Spotify
+# 4: titulo:WhatsApp

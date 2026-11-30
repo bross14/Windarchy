@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!-- Manifiesto de la variante con permiso de accesibilidad (UIAccess): build.ps1 -UIAccess.
+     Permite a Mosaico recibir atajos y colocar ventanas de administrador SIN ejecutarse como administrador.
+     Windows solo lo acepta si el exe está firmado con un certificado de confianza y está en Program Files
+     (instalar-uiaccess.ps1). Fuera de ahí, un exe con este manifiesto no arranca. -->
+<assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
+  <assemblyIdentity version="1.0.0.0" name="Mosaico.app"/>
+  <trustInfo xmlns="urn:schemas-microsoft-com:asm.v2">
+    <security>
+      <requestedPrivileges xmlns="urn:schemas-microsoft-com:asm.v3">
+        <requestedExecutionLevel level="asInvoker" uiAccess="true"/>
+      </requestedPrivileges>
+    </security>
+  </trustInfo>
+  <compatibility xmlns="urn:schemas-microsoft-com:compatibility.v1">
+    <application>
+      <supportedOS Id="{8e0f7a12-bfb3-4fe8-b9a5-48fd50a15a9a}"/>
+    </application>
+  </compatibility>
+</assembly>

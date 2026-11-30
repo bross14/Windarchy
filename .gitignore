@@ -1,0 +1,19 @@
+# El ejecutable se genera con build.ps1 (o lo genera instalar.ps1 si falta)
+*.exe
+*.pdb
+Mosaico-uia/
+dist/
+
+# Estado y registros que Mosaico escribe junto al exe al ejecutarlo desde esta carpeta
+*.log
+*.bak
+estado.txt
+ocultas.txt
+sesion.diario
+notas.txt
+/ajustes.ini
+/atajos.ini
+/reglas.txt
+/comandos.txt
+EDITANDO.txt
+instantaneas/

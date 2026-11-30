@@ -1,0 +1,53 @@
+# Alacritty con la paleta Tokyo Night de Windarchy (la misma que el perfil de Windows Terminal).
+# instalar-apps.ps1 copia este archivo a %APPDATA%\alacritty\alacritty.toml.
+
+[general]
+live_config_reload = true
+
+[terminal.shell]
+program = "pwsh.exe"
+args = ["-NoLogo"]
+
+[window]
+padding = { x = 10, y = 10 }
+decorations = "Full"
+dynamic_title = true
+
+[font]
+normal = { family = "JetBrainsMono NF", style = "Regular" }
+size = 11
+
+[cursor]
+style = { shape = "Block", blinking = "Off" }
+
+[colors.primary]
+background = "#1a1b26"
+foreground = "#a9b1d6"
+
+[colors.cursor]
+text = "#1a1b26"
+cursor = "#c0caf5"
+
+[colors.selection]
+text = "CellForeground"
+background = "#283457"
+
+[colors.normal]
+black = "#32344a"
+red = "#f7768e"
+green = "#9ece6a"
+yellow = "#e0af68"
+blue = "#7aa2f7"
+magenta = "#ad8ee6"
+cyan = "#449dab"
+white = "#787c99"
+
+[colors.bright]
+black = "#444b6a"
+red = "#ff7a93"
+green = "#b9f27c"
+yellow = "#ff9e64"
+blue = "#7da6ff"
+magenta = "#bb9af7"
+cyan = "#0db9d7"
+white = "#acb0d0"
