@@ -413,7 +413,7 @@ static class Wallpaper
             using (var br = new SolidBrush(Color.FromArgb(220, acc))) g.FillEllipse(br, cx - 4 * k, cy - 4 * k, 8 * k, 8 * k);
             using (var f = new Font("Consolas", 13 * k, GraphicsUnit.Pixel))
             using (var br = new SolidBrush(Theme.Light ? Color.FromArgb(90, Theme.Text) : Color.FromArgb(60, Theme.Text)))
-                g.DrawString("mosaico", f, br, 40 * k, H - 40 * k);
+                g.DrawString("windarchy", f, br, 40 * k, H - 40 * k);
             bmp.Save(path, ImageFormat.Png);
         }
     }
