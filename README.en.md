@@ -95,3 +95,8 @@ Windows does not allow an app like Mosaico to:
 - read calendar events without connecting an account;
 - control do-not-disturb or night light (they have no public API);
 - list Wi-Fi networks unless location services are turned on.
+
+## Support
+
+If Windarchy is useful to you and you want to support the project, you can donate via
+[Mercado Pago](https://link.mercadopago.com.ar/brossdj) (also from the **Sponsor** button at the top). Thanks!

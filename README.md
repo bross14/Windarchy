@@ -31,6 +31,7 @@ Hyprland y un juego de apps de terminal de código abierto (Alacritty, yazi, Neo
 - [Desinstalar](#desinstalar)
 - [Limitaciones](#limitaciones)
 - [Estructura del código](#estructura-del-código)
+- [Colaborar](#colaborar)
 
 ---
 
@@ -302,3 +303,11 @@ Sin el paso de UIAccess, las ventanas abiertas como administrador no se pueden m
 | `Ajustes.cs` | Configuración, reglas, fondos y utilidades |
 | `QR.cs` / `Iconos.cs` / `Pruebas.cs` | Códigos QR, iconos y 170 pruebas automáticas |
 | `perfil-windarchy/` | Perfil Windarchy: ajustes, atajos, reglas, terminal y apps |
+
+---
+
+## Colaborar
+
+Si Windarchy te sirve y querés apoyar el proyecto, podés hacer una donación por
+[Mercado Pago](https://link.mercadopago.com.ar/brossdj) (también desde el botón
+**Sponsor** de arriba). ¡Gracias!
