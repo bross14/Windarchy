@@ -1,4 +1,4 @@
-// Pruebas automáticas: Mosaico.exe --pruebas  (escribe pruebas.log y devuelve el número de fallos).
+// Pruebas automáticas: Windarchy.exe --pruebas  (escribe pruebas.log y devuelve el número de fallos).
 using System;
 using System.Collections.Generic;
 using System.Drawing;

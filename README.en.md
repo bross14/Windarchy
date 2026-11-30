@@ -4,7 +4,8 @@ This project is for Windows users who want to try the Omarchy experience without
 It is a graphical environment, so it does not harm the system in any way.
 
 Windarchy = **Mosaico** (the tiling engine below) + the **Windarchy profile** (Tokyo Night, spiral layout, Hyprland-style
-shortcuts and open-source terminal apps). One-step install: `powershell -ExecutionPolicy Bypass -File .\instalar-todo.ps1`.
+shortcuts and open-source terminal apps). Easy install: download `Windarchy-YYYYMMDD.zip` from [Releases](https://github.com/bross14/Windarchy/releases/latest),
+extract it and double-click `Instalar Windarchy.cmd` (or run `powershell -ExecutionPolicy Bypass -File .\Windarchy.ps1`).
 Screenshots and the full command list are in the Spanish [README.md](README.md).
 
 ## Mosaico

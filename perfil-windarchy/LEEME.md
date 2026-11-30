@@ -7,7 +7,7 @@ atajos de estilo Hyprland que Mosaico puede reproducir.
 
 ## 0. Instalacion
 
-Lo mas sencillo es `instalar-todo.ps1` (ver `INSTALAR.md`). Este apartado queda como
+Lo mas sencillo es `Windarchy.ps1` (ver `INSTALAR.md`). Este apartado queda como
 referencia por si hay que reinstalar o reparar algo a mano.
 
 Instalacion completa (desde la carpeta del repositorio):
@@ -30,9 +30,9 @@ Reparacion minima (no toca fondo, modo oscuro, Snap ni iconos):
 ```powershell
 $d = "$env:LOCALAPPDATA\Mosaico"
 New-Item -ItemType Directory -Force $d | Out-Null
-Copy-Item .\Mosaico.exe, .\restaurar.ps1, .\ajuste-ventanas.ps1 $d -Force
+Copy-Item .\Windarchy.exe, .\restaurar.ps1, .\ajuste-ventanas.ps1 $d -Force
 Stop-Process -Name Mosaico -Force -ErrorAction SilentlyContinue
-Start-Process "$d\Mosaico.exe"
+Start-Process "$d\Windarchy.exe"
 ```
 
 ## 1. Aplica el perfil

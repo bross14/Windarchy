@@ -2,7 +2,7 @@
 // Entrar: se anotan en sesion.diario todas las ventanas actuales y el estado de la barra de tareas,
 // se apartan (SW_HIDE), se oculta la barra de tareas y los iconos del escritorio y Mosaico empieza
 // con escritorios vacíos. Salir: se invierte. Si Mosaico muere, se cuelga o el equipo se apaga a
-// medias, "Mosaico.exe --restaurar" (o el siguiente arranque) lo deja todo como estaba.
+// medias, "Windarchy.exe --restaurar" (o el siguiente arranque) lo deja todo como estaba.
 // Restaurar es idempotente: ejecutarlo dos veces no hace daño.
 using System;
 using System.Collections.Generic;

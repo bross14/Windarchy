@@ -4,7 +4,7 @@
 
 $ErrorActionPreference = 'Stop'
 $dest = Join-Path $env:LOCALAPPDATA 'Mosaico'
-$exe = Join-Path $dest 'Mosaico.exe'
+$exe = Join-Path $dest 'Windarchy.exe'
 
 if (-not (Test-Path $exe)) {
     throw "No existe $exe. Ejecuta primero ..\instalar.ps1 y vuelve a lanzar este script."
@@ -18,7 +18,7 @@ foreach ($name in 'ajustes.ini', 'atajos.ini', 'reglas.txt') {
     "Copiado: $name"
 }
 
-if (Get-Process Mosaico -ErrorAction SilentlyContinue) {
+if (Get-Process Windarchy -ErrorAction SilentlyContinue) {
     & $exe --accion recargar
     "Perfil aplicado. Mosaico ha recargado la configuracion."
 } else {

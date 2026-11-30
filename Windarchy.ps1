@@ -1,11 +1,12 @@
 ﻿<#
 .SYNOPSIS
-  Instalador unico de Mosaico con el perfil Windarchy: de un Windows limpio al entorno completo.
+  Instalador de Windarchy (Mosaico + perfil Windarchy): de un Windows limpio al entorno completo.
+  La forma mas facil de lanzarlo es hacer doble clic en "Instalar Windarchy.cmd".
 
 .DESCRIPTION
   Pasos (todos se pueden repetir sin romper nada):
     1. Comprobaciones (Windows, compilador de C#, winget)
-    2. Compila Mosaico.exe
+    2. Compila Windarchy.exe
     3. Instala Mosaico en %LOCALAPPDATA%\Mosaico (instalar.ps1: arranque automatico, fondo, modo oscuro, sin Snap)
     4. Fuentes: JetBrains Mono (para Mosaico) y JetBrainsMono Nerd Font (para la terminal), sin administrador
     5. Perfil Windarchy: ajustes, atajos y reglas (perfil-windarchy\aplicar.ps1)
@@ -14,12 +15,12 @@
     8. Permiso de accesibilidad UIAccess (opcional; pide UAC una vez): atajos y mosaico tambien con ventanas de administrador
     9. Pasos que Windows no deja automatizar: "No molestar" y gestos de 3 dedos en "Nada"
   Todo lo descargado viene del repositorio oficial de cada proyecto en GitHub y se comprueba su SHA256.
-  Registro completo en %LOCALAPPDATA%\Mosaico\instalar-todo.log
+  Registro completo en %LOCALAPPDATA%\Mosaico\windarchy-instalar.log
 
 .EXAMPLE
-  powershell -ExecutionPolicy Bypass -File .\instalar-todo.ps1
+  powershell -ExecutionPolicy Bypass -File .\Windarchy.ps1
 .EXAMPLE
-  powershell -ExecutionPolicy Bypass -File .\instalar-todo.ps1 -Prueba      # solo muestra lo que haria
+  powershell -ExecutionPolicy Bypass -File .\Windarchy.ps1 -Prueba      # solo muestra lo que haria
 #>
 param(
     [switch]$Prueba,        # no cambia nada: muestra los pasos y lo que ya esta hecho
@@ -32,9 +33,12 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $src = $PSScriptRoot
+# Si la carpeta viene de un ZIP descargado, Windows marca los archivos como "de Internet": se desbloquean
+# para que los scripts que se llaman despues no pidan confirmacion.
+if (-not $Prueba) { Get-ChildItem $src -Recurse -File | Unblock-File -ErrorAction SilentlyContinue }
 $data = Join-Path $env:LOCALAPPDATA 'Mosaico'
 New-Item -ItemType Directory -Force $data | Out-Null
-$log = Join-Path $data 'instalar-todo.log'
+$log = Join-Path $data 'windarchy-instalar.log'
 if (-not $Prueba) { Start-Transcript -Path $log -Append | Out-Null }
 $resumen = New-Object System.Collections.Generic.List[string]
 
@@ -78,7 +82,7 @@ try {
     Paso 2 'Compilar Mosaico'
     Ejecutar 'build.ps1' {
         Script-PS (Join-Path $src 'build.ps1') @()
-        $f = Start-Process (Join-Path $src 'Mosaico.exe') -ArgumentList '--pruebas' -Wait -PassThru
+        $f = Start-Process (Join-Path $src 'Windarchy.exe') -ArgumentList '--pruebas' -Wait -PassThru
         if ($f.ExitCode -ne 0) { throw "Las pruebas de Mosaico fallan ($($f.ExitCode)); mira pruebas.log" }
     }
     Hecho 'Mosaico compilado y pruebas correctas'

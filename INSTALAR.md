@@ -11,12 +11,13 @@ Instalas Windows y, encima, este entorno con un solo script.
 
 ## Pasos
 
-1. Clona el repositorio (`git clone`) o copia `Mosaico-windarchy-AAAAMMDD.zip` al equipo y descomprímelo,
-   por ejemplo en `Documentos\Windarchy`.
-2. Abre PowerShell en esa carpeta y ejecuta:
+1. Descarga `Windarchy-AAAAMMDD.zip` desde [Releases](https://github.com/bross14/Windarchy/releases/latest)
+   y descomprímelo, por ejemplo en `Documentos` (o clona el repositorio con `git clone`).
+2. Entra en la carpeta `Windarchy` y haz **doble clic en `Instalar Windarchy.cmd`**.
+   Es lo mismo que abrir PowerShell en esa carpeta y ejecutar:
 
    ```powershell
-   powershell -ExecutionPolicy Bypass -File .\instalar-todo.ps1
+   powershell -ExecutionPolicy Bypass -File .\Windarchy.ps1
    ```
 
 3. Acepta el aviso de UAC cuando salga (paso 8).
@@ -25,7 +26,7 @@ Instalas Windows y, encima, este entorno con un solo script.
    - **Panel táctil → Gestos de tres dedos → Deslizar: Nada.** Los gestos de 3 dedos los hace Mosaico.
 5. Cierra sesión y vuelve a entrar (o reinicia): arrancarás directamente en Mosaico.
 
-Para ver qué haría sin cambiar nada: `instalar-todo.ps1 -Prueba`.
+Para ver qué haría sin cambiar nada: `Windarchy.ps1 -Prueba`.
 
 Opciones: `-SinApps`, `-SinFuentes`, `-SinWinget`, `-SinUIAccess`, `-SinSesion` (no arrancar en el modo sesión).
 
@@ -33,7 +34,7 @@ Opciones: `-SinApps`, `-SinFuentes`, `-SinWinget`, `-SinUIAccess`, `-SinSesion` 
 
 | Paso | Qué |
 |---|---|
-| 2 | Compila `Mosaico.exe` con el compilador de C# de Windows y pasa sus pruebas |
+| 2 | Compila `Windarchy.exe` con el compilador de C# de Windows y pasa sus pruebas |
 | 3 | Mosaico en `%LOCALAPPDATA%\Mosaico`, arranque automático, fondo, modo oscuro, sin Snap ni iconos |
 | 4 | JetBrains Mono (barra) y JetBrainsMono Nerd Font (terminal), solo para tu usuario |
 | 5 | Perfil Windarchy: Tokyo Night, Espiral, 5 escritorios, barra con bandeja, atajos, arranque en modo sesión |

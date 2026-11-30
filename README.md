@@ -4,7 +4,7 @@ Este proyecto es para usuarios de Windows que quieren conocer la experiencia de 
 Es un entorno gráfico, por lo cual no perjudica en nada al sistema.
 
 **Windarchy** convierte Windows 11 en un escritorio en mosaico, minimalista y manejado con el teclado, al estilo de
-los escritorios Hyprland de Linux. El motor es **Mosaico**: un único `Mosaico.exe` escrito en C# que se compila en tu propio
+los escritorios Hyprland de Linux. El motor es **Mosaico**: un único `Windarchy.exe` escrito en C# que se compila en tu propio
 equipo con el compilador que ya trae Windows. No necesita .NET extra, ni Visual Studio, ni dependencias.
 
 Encima va el **perfil Windarchy**: tema Tokyo Night, diseño espiral, 5 escritorios, barra superior, atajos al estilo
@@ -37,7 +37,7 @@ Hyprland y un juego de apps de terminal de código abierto (Alacritty, yazi, Neo
 
 | Pieza | Qué hace |
 |---|---|
-| **Mosaico.exe** | Coloca las ventanas en mosaico, dibuja la barra superior, el lanzador, los menús y las notificaciones. Capta los atajos con la tecla Windows (Super). |
+| **Windarchy.exe** | Coloca las ventanas en mosaico, dibuja la barra superior, el lanzador, los menús y las notificaciones. Capta los atajos con la tecla Windows (Super). |
 | **Escritorios propios** | Mosaico gestiona de 1 a 9 escritorios: oculta y muestra las ventanas de cada uno, sin usar los escritorios virtuales de Windows. |
 | **Barra** | Sustituye a la barra de tareas: escritorios, reloj, bandeja del sistema, Bluetooth, Wi‑Fi, batería, volumen y energía. |
 | **Modo sesión** | Opcional. Al iniciar sesión entras directo en Mosaico, como en un gestor de ventanas de Linux. `Ctrl+Alt+Mayús+F12` vuelve a Windows al instante. |
@@ -94,13 +94,21 @@ Se abre con la tecla **Super** sola. Busca apps tolerando errores, pone primero 
 
 Requisitos: Windows 11 (o Windows 10 reciente) e internet para descargar fuentes y apps.
 
+**La forma fácil (sin comandos):**
+
+1. Descarga `Windarchy-AAAAMMDD.zip` desde [Releases](https://github.com/bross14/Windarchy/releases/latest).
+2. Descomprímelo (clic derecho → *Extraer todo*).
+3. Entra en la carpeta `Windarchy` y haz **doble clic en `Instalar Windarchy.cmd`**.
+
+**Con Git y PowerShell:**
+
 ```powershell
 git clone https://github.com/bross14/Windarchy.git
 cd Windarchy
-powershell -ExecutionPolicy Bypass -File .\instalar-todo.ps1
+powershell -ExecutionPolicy Bypass -File .\Windarchy.ps1
 ```
 
-Acepta el aviso de UAC del paso 8, cierra sesión y vuelve a entrar. Los detalles paso a paso están en
+En los dos casos: acepta el aviso de UAC del paso 8, cierra sesión y vuelve a entrar. Los detalles paso a paso están en
 [INSTALAR.md](INSTALAR.md).
 
 Si solo quieres Mosaico, sin el perfil ni las apps:
@@ -116,8 +124,8 @@ powershell -ExecutionPolicy Bypass -File .\instalar.ps1
 ### Compilar y pasar las pruebas
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\build.ps1          # genera Mosaico.exe
-Start-Process .\Mosaico.exe --pruebas -Wait                    # 170 pruebas; resultado en pruebas.log
+powershell -ExecutionPolicy Bypass -File .\build.ps1          # genera Windarchy.exe
+Start-Process .\Windarchy.exe --pruebas -Wait                    # 170 pruebas; resultado en pruebas.log
 ```
 
 ![Compilar y pruebas](docs/capturas/11-compilar.png)
@@ -125,20 +133,21 @@ Start-Process .\Mosaico.exe --pruebas -Wait                    # 170 pruebas; re
 ### Ver qué haría el instalador sin cambiar nada
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\instalar-todo.ps1 -Prueba
+powershell -ExecutionPolicy Bypass -File .\Windarchy.ps1 -Prueba
 ```
 
-![instalar-todo -Prueba](docs/capturas/12-instalar-todo.png)
+![Windarchy.ps1 -Prueba](docs/capturas/12-instalar-windarchy.png)
 
 ### Todos los scripts
 
 | Comando | Qué hace |
 |---|---|
-| `.\build.ps1` | Compila `Mosaico.exe` con `csc.exe` de .NET Framework 4 (viene con Windows) |
+| `.\build.ps1` | Compila `Windarchy.exe` con `csc.exe` de .NET Framework 4 (viene con Windows) |
 | `.\build.ps1 -UIAccess` | Compila la versión con permiso de accesibilidad y la firma con un certificado local |
-| `.\instalar-todo.ps1` | Instalación completa: Mosaico + fuentes + perfil Windarchy + apps + terminal + UIAccess |
-| `.\instalar-todo.ps1 -Prueba` | Muestra los pasos sin cambiar nada |
-| `.\instalar-todo.ps1 -SinApps -SinFuentes -SinWinget -SinUIAccess -SinSesion` | Omite partes de la instalación |
+| `Instalar Windarchy.cmd` | Doble clic: lanza `Windarchy.ps1` sin tener que abrir PowerShell |
+| `.\Windarchy.ps1` | Instalación completa: Mosaico + fuentes + perfil Windarchy + apps + terminal + UIAccess |
+| `.\Windarchy.ps1 -Prueba` | Muestra los pasos sin cambiar nada |
+| `.\Windarchy.ps1 -SinApps -SinFuentes -SinWinget -SinUIAccess -SinSesion` | Omite partes de la instalación |
 | `.\instalar.ps1` | Solo Mosaico en `%LOCALAPPDATA%\Mosaico` (opciones `-MantenerIconos`, `-MantenerAjuste`, `-ReiniciarExplorador`) |
 | `.\instalar-uiaccess.ps1` / `-Quitar` | Instala o quita la copia con UIAccess en `C:\Program Files\Mosaico` |
 | `.\perfil-windarchy\aplicar.ps1` | Aplica el perfil Windarchy a una instalación existente |
@@ -146,15 +155,15 @@ powershell -ExecutionPolicy Bypass -File .\instalar-todo.ps1 -Prueba
 | `.\perfil-windarchy\terminal\aplicar-terminal.ps1` | Configura Windows Terminal, Oh My Posh y el perfil de PowerShell |
 | `.\ajuste-ventanas.ps1` | Desactiva (o `-Activar`) el Ajuste de ventanas de Windows 11 |
 | `.\restaurar.ps1` | Deshace todo y deja Windows como estaba |
-| `.\empaquetar.ps1` | Genera `dist\Mosaico-windarchy-AAAAMMDD.zip` para llevarlo a otro equipo |
-| `Mosaico.exe --accion <acción>` | Ejecuta una acción desde fuera, p. ej. `--accion vista_general` |
-| `Mosaico.exe --restaurar` | Devuelve todas las ventanas a la normalidad |
+| `.\empaquetar.ps1` | Genera `dist\Windarchy-AAAAMMDD.zip` (el que se publica en Releases) |
+| `Windarchy.exe --accion <acción>` | Ejecuta una acción desde fuera, p. ej. `--accion vista_general` |
+| `Windarchy.exe --restaurar` | Devuelve todas las ventanas a la normalidad |
 
 ---
 
 ## Programas complementarios que se instalan
 
-`instalar-todo.ps1` descarga cada programa desde el **repositorio oficial del proyecto en GitHub** (última versión) y
+`Windarchy.ps1` descarga cada programa desde el **repositorio oficial del proyecto en GitHub** (última versión) y
 comprueba su **SHA256** antes de instalarlo. Todo va a tu usuario, sin administrador.
 
 | Programa | Para qué | Origen | Dónde queda |

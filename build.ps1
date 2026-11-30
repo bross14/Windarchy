@@ -1,6 +1,6 @@
-# Compila Mosaico.exe con el compilador de C# que trae Windows (.NET Framework 4.x). No necesita instalar nada.
-#   build.ps1             -> Mosaico.exe normal (desarrollo, pruebas, instalacion en %LOCALAPPDATA%)
-#   build.ps1 -UIAccess   -> Mosaico-uia\Mosaico.exe con permiso de accesibilidad, firmado con el certificado
+# Compila Windarchy.exe con el compilador de C# que trae Windows (.NET Framework 4.x). No necesita instalar nada.
+#   build.ps1             -> Windarchy.exe normal (desarrollo, pruebas, instalacion en %LOCALAPPDATA%)
+#   build.ps1 -UIAccess   -> Mosaico-uia\Windarchy.exe con permiso de accesibilidad, firmado con el certificado
 #                            local "Mosaico (firma local)". Se instala con instalar-uiaccess.ps1 (pide administrador).
 param([switch]$UIAccess)
 
@@ -15,12 +15,12 @@ $refs = @(
     (Join-Path $wm 'Windows.UI.winmd'), (Join-Path $wm 'Windows.ApplicationModel.winmd')
 ) | ForEach-Object { "/r:$_" }
 
-$out = Join-Path $PSScriptRoot 'Mosaico.exe'
+$out = Join-Path $PSScriptRoot 'Windarchy.exe'
 $extra = @()
 if ($UIAccess) {
     $dir = Join-Path $PSScriptRoot 'Mosaico-uia'
     New-Item -ItemType Directory -Force $dir | Out-Null
-    $out = Join-Path $dir 'Mosaico.exe'
+    $out = Join-Path $dir 'Windarchy.exe'
     $extra = @("/win32manifest:$(Join-Path $PSScriptRoot 'mosaico-uia.manifest')")
 }
 

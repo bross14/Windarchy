@@ -1,4 +1,4 @@
-// Guardián del modo sesión: "Mosaico.exe --guardian <pid>", un proceso aparte y sin interfaz.
+// Guardián del modo sesión: "Windarchy.exe --guardian <pid>", un proceso aparte y sin interfaz.
 // Mientras haya un diario de sesión vigila a Mosaico. Si Mosaico muere, o deja de responder
 // durante unos segundos, restaura las ventanas y la barra de tareas como estaban antes de la sesión.
 // Termina solo en cuanto no queda ningún diario (salida normal) o tras restaurar.

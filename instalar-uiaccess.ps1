@@ -9,7 +9,7 @@
 # Que hace:
 #  1. Pone el certificado publico "Mosaico (firma local)" (solo firma de codigo, no es una autoridad) en
 #     "Entidades de certificacion raiz de confianza" y "Editores de confianza" del equipo.
-#  2. Copia Mosaico-uia\Mosaico.exe a C:\Program Files\Mosaico (Windows exige esa carpeta para UIAccess).
+#  2. Copia Mosaico-uia\Windarchy.exe a C:\Program Files\Mosaico (Windows exige esa carpeta para UIAccess).
 #  3. Apunta el arranque automatico (Run y tarea "Mosaico") a ese exe. Los datos siguen en %LOCALAPPDATA%\Mosaico.
 #  4. Arranca Mosaico SIN privilegios (a traves de explorer).
 param([switch]$Quitar)
@@ -28,8 +28,8 @@ $log = Join-Path $env:LOCALAPPDATA 'Mosaico\instalar-uiaccess.log'
 Start-Transcript -Path $log -Append | Out-Null
 try {
     $pf = Join-Path $env:ProgramFiles 'Mosaico'
-    $pfExe = Join-Path $pf 'Mosaico.exe'
-    $localExe = Join-Path $env:LOCALAPPDATA 'Mosaico\Mosaico.exe'
+    $pfExe = Join-Path $pf 'Windarchy.exe'
+    $localExe = Join-Path $env:LOCALAPPDATA 'Mosaico\Windarchy.exe'
     $subject = 'CN=Mosaico (firma local)'
 
     function Set-Arranque($exe) {
@@ -39,9 +39,11 @@ try {
         "Arranque automatico -> $exe"
     }
     function Stop-Mosaico {
-        foreach ($e in $pfExe, $localExe) { if (Test-Path $e) { try { & $e --salir } catch { } } }
-        for ($i = 0; $i -lt 30 -and (Get-Process Mosaico -ErrorAction SilentlyContinue); $i++) { Start-Sleep -Milliseconds 300 }
-        Get-Process Mosaico -ErrorAction SilentlyContinue | Stop-Process -Force
+        # Tambien el Mosaico.exe de versiones anteriores
+        $todos = $pfExe, $localExe, (Join-Path $pf 'Mosaico.exe'), (Join-Path $env:LOCALAPPDATA 'Mosaico\Mosaico.exe')
+        foreach ($e in $todos) { if (Test-Path $e) { try { & $e --salir } catch { } } }
+        for ($i = 0; $i -lt 30 -and (Get-Process Windarchy, Mosaico -ErrorAction SilentlyContinue); $i++) { Start-Sleep -Milliseconds 300 }
+        Get-Process Windarchy, Mosaico -ErrorAction SilentlyContinue | Stop-Process -Force
     }
     # Arrancar sin privilegios: lo lanza explorer, que no es administrador. Esta vez sin entrar solo en la sesion,
     # para no ocultar las ventanas de quien esta instalando.
@@ -61,7 +63,7 @@ try {
         return
     }
 
-    $src = Join-Path $PSScriptRoot 'Mosaico-uia\Mosaico.exe'
+    $src = Join-Path $PSScriptRoot 'Mosaico-uia\Windarchy.exe'
     if (-not (Test-Path $src)) { throw "No existe $src. Compila antes con: build.ps1 -UIAccess" }
     $sig = Get-AuthenticodeSignature $src
     if (-not $sig.SignerCertificate -or $sig.SignerCertificate.Subject -ne $subject) { throw "$src no esta firmado con '$subject'." }
@@ -82,6 +84,7 @@ try {
     Stop-Mosaico
     New-Item -ItemType Directory -Force $pf | Out-Null
     Copy-Item $src $pfExe -Force
+    Remove-Item (Join-Path $pf 'Mosaico.exe') -Force -ErrorAction SilentlyContinue
     $st = (Get-AuthenticodeSignature $pfExe).Status
     "Copiado a $pfExe (firma: $st)"
     if ($st -ne 'Valid') { throw "La firma no es valida ($st); no se cambia el arranque." }

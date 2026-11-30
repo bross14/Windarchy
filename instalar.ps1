@@ -3,7 +3,7 @@
   Instala Mosaico y deja Windows con un aspecto minimalista en mosaico (estilo Windarchy).
 
 .DESCRIPTION
-  - Compila Mosaico.exe si no existe (con el compilador de C# que trae Windows).
+  - Compila Windarchy.exe si no existe (con el compilador de C# que trae Windows).
   - Lo instala en %LOCALAPPDATA%\Mosaico y lo deja arrancando al iniciar sesión.
   - Cambios estéticos: fondo minimalista en el color del tema, modo oscuro, sin transparencias,
     sin "Ajuste de ventanas" de Windows 11 y escritorio sin iconos.
@@ -58,20 +58,21 @@ public class MosaicoWin {
 [MosaicoWin]::SetProcessDPIAware() | Out-Null
 
 # 1. Compilar si hace falta
-if (-not (Test-Path (Join-Path $src 'Mosaico.exe'))) {
+if (-not (Test-Path (Join-Path $src 'Windarchy.exe'))) {
     "Compilando Mosaico..."
     & (Join-Path $src 'build.ps1')
-    if (-not (Test-Path (Join-Path $src 'Mosaico.exe'))) { throw "No se pudo compilar Mosaico.exe" }
+    if (-not (Test-Path (Join-Path $src 'Windarchy.exe'))) { throw "No se pudo compilar Windarchy.exe" }
 }
 
-# 2. Cerrar una instancia en marcha
-if (Get-Process Mosaico -ErrorAction SilentlyContinue) {
-    Start-Process (Join-Path $src 'Mosaico.exe') -ArgumentList '--salir' -Wait
-    for ($i = 0; $i -lt 10 -and (Get-Process Mosaico -ErrorAction SilentlyContinue); $i++) { Start-Sleep -Milliseconds 500 }
+# 2. Cerrar una instancia en marcha (Windarchy.exe, o Mosaico.exe de versiones anteriores)
+foreach ($viejo in @((Join-Path $dest 'Windarchy.exe'), (Join-Path $dest 'Mosaico.exe'))) {
+    if ((Test-Path $viejo) -and (Get-Process Windarchy, Mosaico -ErrorAction SilentlyContinue)) { Start-Process $viejo -ArgumentList '--salir' -Wait }
 }
+for ($i = 0; $i -lt 10 -and (Get-Process Windarchy, Mosaico -ErrorAction SilentlyContinue); $i++) { Start-Sleep -Milliseconds 500 }
 
-# 3. Copiar archivos
-Copy-Item (Join-Path $src 'Mosaico.exe'), (Join-Path $src 'restaurar.ps1'), (Join-Path $src 'ajuste-ventanas.ps1') -Destination $dest -Force
+# 3. Copiar archivos (y quitar el Mosaico.exe de versiones anteriores)
+Copy-Item (Join-Path $src 'Windarchy.exe'), (Join-Path $src 'restaurar.ps1'), (Join-Path $src 'ajuste-ventanas.ps1') -Destination $dest -Force
+Remove-Item (Join-Path $dest 'Mosaico.exe') -Force -ErrorAction SilentlyContinue
 
 # 4. Respaldo de los valores actuales. Se conserva el primero que se guardó de cada ajuste,
 #    así reinstalar no pisa tus valores originales con los de Mosaico.
@@ -94,7 +95,7 @@ $backup | ConvertTo-Json | Out-File $bk -Encoding utf8
 
 # 5. Fondo de pantalla minimalista (lo genera Mosaico en el color del tema guardado)
 $png = Join-Path $dest 'fondo.png'
-Start-Process (Join-Path $dest 'Mosaico.exe') -ArgumentList '--fondo' -Wait
+Start-Process (Join-Path $dest 'Windarchy.exe') -ArgumentList '--fondo' -Wait
 Set-ItemProperty $desk -Name WallpaperStyle -Value '10'
 Set-ItemProperty $desk -Name TileWallpaper -Value '0'
 [MosaicoWin]::SystemParametersInfo(0x14, 0, $png, 3) | Out-Null
@@ -118,12 +119,12 @@ if (-not $MantenerIconos) {
 }
 
 # 9. Arranque automático y ejecución
-Set-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -Name 'Mosaico' -Value ('"' + (Join-Path $dest 'Mosaico.exe') + '"')
+Set-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -Name 'Mosaico' -Value ('"' + (Join-Path $dest 'Windarchy.exe') + '"')
 # Algunas instalaciones de Windows no ejecutan siempre las entradas de "Run": se añade también una tarea al iniciar sesión.
 $me  = "$env:USERDOMAIN\$env:USERNAME"
 $trg = New-ScheduledTaskTrigger -AtLogOn -User $me; $trg.Delay = 'PT5S'
 $set = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero) -MultipleInstances IgnoreNew
-Register-ScheduledTask -TaskName 'Mosaico' -Action (New-ScheduledTaskAction -Execute (Join-Path $dest 'Mosaico.exe')) -Trigger $trg -Settings $set `
+Register-ScheduledTask -TaskName 'Mosaico' -Action (New-ScheduledTaskAction -Execute (Join-Path $dest 'Windarchy.exe')) -Trigger $trg -Settings $set `
     -Principal (New-ScheduledTaskPrincipal -UserId $me -LogonType Interactive -RunLevel Limited) -Description 'Inicia la barra Mosaico al iniciar sesión' -Force | Out-Null
 
 if ($ReiniciarExplorador) {
@@ -132,6 +133,6 @@ if ($ReiniciarExplorador) {
     if (-not (Get-Process explorer -ErrorAction SilentlyContinue)) { Start-Process explorer.exe }
     Start-Sleep -Seconds 2
 }
-Start-Process (Join-Path $dest 'Mosaico.exe')
+Start-Process (Join-Path $dest 'Windarchy.exe')
 "Mosaico instalado en $dest"
 "Para deshacerlo todo: powershell -ExecutionPolicy Bypass -File `"$dest\restaurar.ps1`""

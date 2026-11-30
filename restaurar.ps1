@@ -29,11 +29,12 @@ public class MosaicoUndo {
 '@
 
 # 1. Cerrar Mosaico
-$exe = Join-Path $dest 'Mosaico.exe'
-if (Get-Process Mosaico -ErrorAction SilentlyContinue) {
+$exe = Join-Path $dest 'Windarchy.exe'
+if (-not (Test-Path $exe)) { $exe = Join-Path $dest 'Mosaico.exe' }   # versiones anteriores
+if (Get-Process Windarchy, Mosaico -ErrorAction SilentlyContinue) {
     if (Test-Path $exe) { Start-Process $exe -ArgumentList '--salir' -Wait }
-    for ($i = 0; $i -lt 10 -and (Get-Process Mosaico -ErrorAction SilentlyContinue); $i++) { Start-Sleep -Milliseconds 500 }
-    Stop-Process -Name Mosaico -Force -ErrorAction SilentlyContinue
+    for ($i = 0; $i -lt 10 -and (Get-Process Windarchy, Mosaico -ErrorAction SilentlyContinue); $i++) { Start-Sleep -Milliseconds 500 }
+    Stop-Process -Name Windarchy, Mosaico -Force -ErrorAction SilentlyContinue
 }
 
 # 2. Quitar arranque automático y mostrar la barra de Windows
