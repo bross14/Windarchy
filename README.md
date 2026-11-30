@@ -23,6 +23,7 @@ Hyprland y un juego de apps de terminal de código abierto (Alacritty, yazi, Neo
 - [Cómo funciona](#cómo-funciona)
 - [Capturas](#capturas)
 - [Instalación rápida](#instalación-rápida)
+- [Permisos](#permisos)
 - [Comandos](#comandos)
 - [Programas complementarios que se instalan](#programas-complementarios-que-se-instalan)
 - [Atajos principales](#atajos-principales)
@@ -116,6 +117,41 @@ Si solo quieres Mosaico, sin el perfil ni las apps:
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\instalar.ps1
 ```
+
+---
+
+## Permisos
+
+Casi todo se instala **solo para tu usuario** y sin permisos de administrador. Esto es lo que hacen los scripts
+por su cuenta y lo poco que tienes que aceptar o hacer tú.
+
+**Lo que tienes que aceptar o hacer tú**
+
+| Cuándo | Qué | ¿Obligatorio? |
+|---|---|---|
+| Al abrir `Instalar Windarchy.cmd` | Si Windows avisa de que el archivo viene de Internet, pulsa **Ejecutar** (o *Más información → Ejecutar de todas formas*). | Sí |
+| Paso 7 del instalador | Si `winget` no puede instalar PowerShell 7 u Oh My Posh solo para tu usuario, Windows puede pedir **UAC** para instalarlos para todo el equipo. | No (`-SinWinget`) |
+| Paso 8 del instalador | **Un aviso de UAC** (administrador) para el permiso de accesibilidad: así los atajos y el mosaico funcionan también con ventanas abiertas como administrador. | No (`-SinUIAccess`) |
+| Al terminar | En **Configuración → Sistema → Notificaciones**, activa **No molestar**: Windarchy muestra las notificaciones con su estilo. El instalador abre esa página. | Recomendado |
+| Al terminar | En **Configuración → Bluetooth y dispositivos → Panel táctil → Gestos de tres dedos**, pon **Deslizar: Nada**: los gestos de 3 dedos los hace Windarchy. El instalador abre esa página. | Solo con panel táctil |
+| Cuando quieras | **Configuración → Privacidad y seguridad → Ubicación** activada: Windows la exige para que el menú Wi‑Fi pueda listar las redes. | Solo para el menú Wi‑Fi |
+
+**Lo que hacen los scripts automáticamente (sin pedir nada)**
+
+- Ejecutan los scripts con `-ExecutionPolicy Bypass` solo para esta instalación: **no cambian** la directiva de ejecución de tu sistema.
+- Desbloquean los archivos del ZIP descargado (`Unblock-File`).
+- Compilan `Windarchy.exe` con el compilador de C# que ya trae Windows.
+- Copian el programa a `%LOCALAPPDATA%\Mosaico` y lo arrancan al iniciar sesión (entrada en `HKCU\...\Run` y una tarea programada de tu usuario).
+- Instalan las fuentes para tu usuario y añaden las apps portables a tu `PATH` de usuario.
+- Cambian ajustes de tu usuario (`HKCU`): fondo, modo oscuro, sin transparencias, sin Ajuste de ventanas de Windows 11, escritorio sin iconos y Windows Terminal como terminal predeterminada. Antes guardan tus valores en `respaldo.json`.
+
+**Qué hace exactamente el paso con UAC (paso 8)**
+
+1. Crea un certificado propio, **solo para firmar código** (no es una autoridad: no puede emitir certificados de webs), y firma `Windarchy.exe`. La clave privada no se puede exportar.
+2. Añade la parte pública de ese certificado a *Entidades de certificación raíz de confianza* y *Editores de confianza* del equipo: Windows exige una firma de confianza para el permiso de accesibilidad.
+3. Copia `Windarchy.exe` a `C:\Program Files\Mosaico` (Windows exige esa carpeta) y lo arranca **sin** privilegios de administrador.
+
+Todo se deshace con `instalar-uiaccess.ps1 -Quitar` (quita el certificado y la carpeta) y `restaurar.ps1` (devuelve tus ajustes).
 
 ---
 

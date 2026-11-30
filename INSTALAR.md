@@ -9,6 +9,8 @@ Instalas Windows y, encima, este entorno con un solo script.
 - Una cuenta del grupo Administradores, solo para el paso del permiso de accesibilidad (un aviso de UAC).
   Sin ella, instala con `-SinUIAccess`.
 
+Qué permisos se piden y qué hace cada script por su cuenta: ver [Permisos en el README](README.md#permisos).
+
 ## Pasos
 
 1. Descarga `Windarchy-AAAAMMDD.zip` desde [Releases](https://github.com/bross14/Windarchy/releases/latest)

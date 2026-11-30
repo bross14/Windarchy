@@ -8,6 +8,12 @@ shortcuts and open-source terminal apps). Easy install: download `Windarchy-YYYY
 extract it and double-click `Instalar Windarchy.cmd` (or run `powershell -ExecutionPolicy Bypass -File .\Windarchy.ps1`).
 Screenshots and the full command list are in the Spanish [README.md](README.md).
 
+**Permissions:** everything is installed for your user only, without admin rights, except one optional UAC prompt
+(step 8, accessibility/UIAccess: a local code-signing certificate and a copy in `C:\Program Files\Mosaico`; skip it with
+`-SinUIAccess`). By hand, afterwards: turn on *Do not disturb* and set touchpad three-finger swipes to *Nothing* (the
+installer opens both pages), and enable Location if you want the Wi‑Fi menu to list networks. The scripts never change
+your system's PowerShell execution policy. Details: [README.md#permisos](README.md#permisos).
+
 ## Mosaico
 
 A minimalist tiling desktop environment for Windows 11, inspired by Hyprland-style Linux setups.
